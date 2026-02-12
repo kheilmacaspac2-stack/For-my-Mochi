@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mochi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #ffe6f0, #ffd6eb);
+    color: #5a2a3a;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+h1 {
+    font-size: 2.6em;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+button {
+    background: #ff6fa5;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4f91;
+}
+
+.quiz-box {
+    margin-top: 40px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.6);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hi Mochi 💖</h1>
+
+<p>From your Mochi… to my Mochi.</p>
+
+<p>
+Even if we're far apart,  
+I carry you with me every day.  
+Quietly. Genuinely. Always.
+</p>
+
+<h2>Will you be my Valentine?</h2>
+
+<button onclick="yesClicked()">YES 🥺</button>
+<button onclick="noClicked()">I need convincing 😌</button>
+
+<p id="response" class="hidden"></p>
+
+<div id="quiz" class="quiz-box hidden">
+
+<h2>Mochi Quiz 💌</h2>
+
+<p>1. Who is the cutest Mochi?</p>
+<button onclick="answer1()">You</button>
+<button onclick="answer1()">Me</button>
+<button onclick="answer1()">Both Mochis</button>
+<p id="q1" class="hidden">Correct answer: Both Mochis 💕</p>
+
+<p>2. What beats distance?</p>
+<button onclick="answer2()">Time</button>
+<button onclick="answer2()">Memories</button>
+<button onclick="answer2()">Us</button>
+<p id="q2" class="hidden">Correct answer: Us 💖</p>
+
+<p>3. What am I waiting for?</p>
+<button onclick="answer3()">Your smile</button>
+<button onclick="answer3()">The day we meet again</button>
+<button onclick="answer3()">You</button>
+<p id="q3" class="hidden">Correct answer: All of them 💗</p>
+
+<p style="margin-top:25px;">
+No matter what…  
+I choose you, Mochi.
+</p>
+
+<button onclick="showSecret()">Secret Button 💌</button>
+<p id="secret" class="hidden">
+I miss you more than words can explain…  
+But I’ll wait as long as it takes. ❤️
+</p>
+
+</div>
+
+</div>
+
+<!-- Background music -->
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a4a1a0f6.mp3?filename=romantic-piano-110623.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yesClicked() {
+    let msg = document.getElementById("response");
+    msg.innerHTML = "You just made your Mochi the happiest 💖";
+    msg.classList.remove("hidden");
+}
+
+function noClicked() {
+    let msg = document.getElementById("response");
+    msg.innerHTML = "Then take this Mochi quiz first 😌";
+    msg.classList.remove("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+}
+
+function answer1() {
+    document.getElementById("q1").classList.remove("hidden");
+}
+
+function answer2() {
+    document.getElementById("q2").classList.remove("hidden");
+}
+
+function answer3() {
+    document.getElementById("q3").classList.remove("hidden");
+}
+
+function showSecret() {
+    document.getElementById("secret").classList.remove("hidden");
+}
+
+/* Floating hearts generator */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
